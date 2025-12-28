@@ -1,0 +1,60 @@
+<div class="parent">
+    <div class="container">
+        <div class="page-header">
+            <h1>Enquiries</h1>
+            <p>Manage your customer enquiries</p>
+        </div>
+
+        <div class="cards-grid">
+            <!-- Card 1 -->
+             @for (item of enquiryList; track $index) {
+                <div class="enquiry-card">
+                <div class="card-top">
+                    <div class="customer-name">{{item.customerName}}</div>
+                    <div class="card-badges">
+                        <span class="badge-small">
+                            <i class="bi bi-telephone"></i>
+                            Call
+                        </span>
+                        <span class="badge-small badge-not-converted">
+                            <i class="bi bi-x-circle"></i>
+                            Not Converted
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="contact-item">
+                        <i class="bi bi-telephone"></i>
+                        <span class="contact-value"><a href="tel:1234567899">{{item.customerPhone}}</a></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="bi bi-patch-question-fill"></i>
+                        <span class="contact-value"><a>{{item.enquiryType}}</a></span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="message-preview">{{item.message}}</div>
+                </div>
+                <div class="card-footer">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        {{item.statusId}}
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-card" title="View">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <button class="btn-card" title="Edit">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn-card" title="More">
+                            <i class="bi bi-three-dots"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+             }
+            
+
+        </div>
+    </div>
+</div>
